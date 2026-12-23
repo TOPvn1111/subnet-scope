@@ -1,0 +1,15 @@
+<!doctype html>
+<html
+lang=en><head><meta
+charset=utf-8><title>SubnetScope</title><style>body{font-family:system-ui;background:#0a0f1e;color:#eef2ff;margin:0}main{max-width:980px;margin:auto;padding:32px}button{background:#f59e0b;border:0;padding:12px 18px;border-radius:10px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#151d38;padding:16px;border-radius:14px}input{width:100%}</style></head><body><main><p>BITTENSOR GLOBAL HACKATHON - DEVELOPER TOOLS</p><h1>SubnetScope</h1><p>Subnet health monitor and incentive-mechanism simulator for Bittensor builders. Paste miner scores, simulate emissions, and flag collusion risk before you ship.</p><div
+class=grid
+id=cards></div><h2>Emission simulator</h2><p>Top miner weight: <span
+id=w>40</span>%</p><input
+type=range
+min=5
+max=90
+value=40
+id=slider
+oninput=sim()><div
+class=card
+id=out></div></main><script>subnets=[{n:'Subnet 1 - Text Prompting',e:'12.4%',m:256,v:64,h:'Healthy'},{n:'Subnet 19 - Vision',e:'8.1%',m:180,v:48,h:'Healthy'},{n:'Subnet 44 - Sports',e:'5.6%',m:120,v:32,h:'Watch'},{n:'Subnet 80 - Openroboto',e:'3.2%',m:96,v:24,h:'Healthy'}];document.getElementById('cards').innerHTML=subnets.map(function(s){return '<section class=card><h3>'+s.n+'</h3><p>Emissions '+s.e+'</p><p>Miners '+s.m+' - Validators '+s.v+'</p><p>Status: '+s.h+'</p></section>'}).join('');sim=function(){w=+document.getElementById('slider').value;document.getElementById('w').textContent=w;risk=w>60?'HIGH collusion / centralization risk - cap weights or add diversity scoring.':w>35?'MEDIUM risk - monitor top-miner dominance.':'LOW risk - emissions are well distributed.';document.getElementById('out').innerHTML='<b>'+risk+'</b><p>Simulated top miner share '+w+'%, remaining '+(100-w)+'% split across the subnet.</p>'};sim()</script></body></html>
